@@ -145,8 +145,7 @@ async def information(message: Message, state: FSMContext):
     await message.answer(
         "В ЯЕде можно искать и генерировать рецепты, а понравившиеся добавлять в избранное.\n"
         "/search — поиск\n/favorites — избранное\n/cancel — главное меню\n\n"
-        "/generate — генерация рецепта\n"
-        "История пока в разработке.",
+        "/generate — генерация рецепта\n",
         reply_markup=MENU,
     )
 
@@ -158,15 +157,6 @@ async def generation_start(message: Message, state: FSMContext):
     await message.answer(
         "Опиши блюдо, которое хочешь приготовить. Например: острый ужин из курицы и риса.",
         reply_markup=CANCEL,
-    )
-
-
-@router.message(F.text == "История")
-async def upcoming(message: Message, state: FSMContext):
-    await state.clear()
-    await message.answer(
-        "История пока в разработке. Поиск, генерация рецептов и избранное уже доступны.",
-        reply_markup=MENU,
     )
 
 
